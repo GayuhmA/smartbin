@@ -21,6 +21,8 @@
         .category-card:active { transform: translateY(0); }
         .view { transition: opacity 300ms ease, transform 300ms ease; }
         .view-hidden { opacity: 0; transform: translateY(8px); pointer-events: none; height: 0; overflow: hidden; }
+        /* Ensure camera video/canvas fills container without distortion */
+        #qr-reader video, #qr-reader canvas { width: 100% !important; height: 100% !important; object-fit: cover; }
         
         /* Reward item hover effects */
         .reward-item { transition: all 0.3s ease; }
@@ -220,7 +222,7 @@
                         </div>
                     </div>
                     <div class="neumorphism rounded-2xl p-3">
-                        <div id="qr-reader" class="w-full aspect-[4/3] bg-white rounded-xl flex items-center justify-center overflow-hidden"></div>
+                        <div id="qr-reader" class="w-full aspect-[16/9] md:aspect-[4/3] bg-white rounded-xl flex items-center justify-center overflow-hidden"></div>
                     </div>
                     <div class="flex gap-2 mt-4">
                         <button id="start-scan-btn" class="flex-1 px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-xl font-semibold">Mulai Scan</button>
